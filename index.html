@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alex Morgan — Creative Developer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      cursor: none;
+    }
+    
+    #custom-cursor {
+      position: fixed;
+      width: 12px;
+      height: 12px;
+      border: 2px solid #1a1a1a;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      transition: all 0.15s ease;
+      mix-blend-mode: difference;
+    }
+    
+    #cursor-follower {
+      position: fixed;
+      width: 40px;
+      height: 40px;
+      border: 1px solid rgba(26, 26, 26, 0.2);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9998;
+      transition: all 0.3s ease;
+      mix-blend-mode: difference;
+    }
+    
+    body.hovering #custom-cursor {
+      width: 60px;
+      height: 60px;
+      background: rgba(26, 26, 26, 0.1);
+      border-color: #1a1a1a;
+    }
+    
+    body.hovering #cursor-follower {
+      width: 80px;
+      height: 80px;
+      opacity: 0.5;
+    }
+    
+    .serif {
+      font-family: 'Playfair Display', serif;
+    }
+    
+    .sans {
+      font-family: 'Inter', sans-serif;
+    }
+    
+    .project-card {
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .project-card:hover {
+      transform: translateY(-8px);
+    }
+    
+    .project-card:hover .project-thumbnail {
+      transform: scale(1.05);
+    }
+    
+    .project-thumbnail {
+      transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .stagger-item {
+      opacity: 0;
+      animation: fadeInUp 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+    
+    .stagger-item:nth-child(1) { animation-delay: 0.1s; }
+    .stagger-item:nth-child(2) { animation-delay: 0.2s; }
+    .stagger-item:nth-child(3) { animation-delay: 0.3s; }
+    .stagger-item:nth-child(4) { animation-delay: 0.4s; }
+    .stagger-item:nth-child(5) { animation-delay: 0.5s; }
+    .stagger-item:nth-child(6) { animation-delay: 0.6s; }
+    
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    .timeline-line {
+      position: relative;
+    }
+    
+    .timeline-line::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: linear-gradient(to bottom, #1a1a1a, transparent);
+    }
+    
+    .social-link {
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .social-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 1px;
+      background: #1a1a1a;
+      transform: translateX(-100%);
+      transition: transform 0.3s ease;
+    }
+    
+    .social-link:hover::after {
+      transform: translateX(0);
+    }
+    
+    .hero-number {
+      font-size: 200px;
+      line-height: 0.9;
+      font-weight: 700;
+      opacity: 0.03;
+      position: absolute;
+      right: -20px;
+      top: -40px;
+      user-select: none;
+    }
+    
+    @media (max-width: 768px) {
+      .hero-number {
+        font-size: 120px;
+        right: -10px;
+        top: -20px;
+      }
+    }
+  </style>
+</head>
+<body class="bg-white text-gray-900 sans antialiased">
+  <!-- Custom Cursor -->
+  <div id="custom-cursor"></div>
+  <div id="cursor-follower"></div>
+
+  <!-- Navigation -->
+  <nav class="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-md border-b border-gray-100">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12 py-6 flex items-center justify-between">
+      <a href="#" class="serif text-2xl font-semibold tracking-tight hoverable">AM</a>
+      <div class="flex items-center gap-8">
+        <a href="#work" class="text-sm font-medium hover:text-gray-600 transition-colors hoverable">Work</a>
+        <a href="#experience" class="text-sm font-medium hover:text-gray-600 transition-colors hoverable">Experience</a>
+        <a href="#contact" class="text-sm font-medium hover:text-gray-600 transition-colors hoverable">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="pt-32 pb-24 px-6 lg:px-12 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto">
+      <div class="relative">
+        <span class="hero-number serif">01</span>
+        <div class="max-w-4xl relative z-10">
+          <p class="text-sm font-medium tracking-widest uppercase mb-6 text-gray-500">Creative Developer & Designer</p>
+          <h1 class="serif text-6xl md:text-8xl lg:text-9xl font-bold leading-none mb-8">
+            Alex<br/>Morgan
+          </h1>
+          <p class="text-xl md:text-2xl text-gray-600 max-w-2xl leading-relaxed mb-12">
+            Building digital experiences that blend aesthetic precision with technical excellence. Specializing in interactive design and modern web applications.
+          </p>
+          <div class="flex items-center gap-8">
+            <a href="https://github.com" target="_blank" class="social-link text-sm font-medium pb-1 hoverable">GitHub</a>
+            <a href="https://twitter.com" target="_blank" class="social-link text-sm font-medium pb-1 hoverable">Twitter</a>
+            <a href="https://linkedin.com" target="_blank" class="social-link text-sm font-medium pb-1 hoverable">LinkedIn</a>
+            <a href="https://dribbble.com" target="_blank" class="social-link text-sm font-medium pb-1 hoverable">Dribbble</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Grid -->
+  <section id="work" class="py-24 px-6 lg:px-12 bg-gray-50">
+    <div class="max-w-7xl mx-auto">
+      <div class="mb-16">
+        <p class="text-sm font-medium tracking-widest uppercase mb-4 text-gray-500">Selected Work</p>
+        <h2 class="serif text-5xl md:text-6xl font-bold">Projects</h2>
+      </div>
+      
+      <div class="grid md:grid-cols-2 gap-8">
+        <!-- Project 1 -->
+        <article class="project-card bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-xl stagger-item hoverable">
+          <div class="overflow-hidden aspect-[4/3]">
+            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&h=600&fit=crop" alt="Analytics Dashboard" class="project-thumbnail w-full h-full object-cover">
+          </div>
+          <div class="p-8">
+            <h3 class="serif text-3xl font-semibold mb-3">Analytics Dashboard</h3>
+            <p class="text-gray-600 mb-6 leading-relaxed">Real-time analytics platform with interactive data visualization and custom reporting tools. Built for scale and performance.</p>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1 bg-gray-100 rounded-full text-xs font-medium">React</span>
+              <span class="px-3 py-1 bg-gray-100 rounded-full text-xs font-medium">D3.js</span>
+              <span class="px-3 py-1 bg-gray-100 rounded-full text-xs font-medium">Node.js</span>
+              <span class="px-3 py-1 bg-gray-100 rounded-full text-xs font-medium">PostgreSQL</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="project-card bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-xl stagger-item hoverable">
+          <div class="overflow-hidden aspect-[4/3]">
+            <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=800&h=600&fit=crop" alt="E-commerce Platform" class="project-thumbnail w-full h-full object-cover">
+          </div>
+          <div class="p-8">
+            <h3 class="serif text-3xl font-semibold mb-3">E-commerce Platform</h3>
+            <p class="text-gray-600 mb-6 leading-relaxed">Modern shopping experience with seamless checkout flow, inventory management, and personalized recommendations.</p>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1 bg-gray-100 rounded-full text-xs font-medium">Next.js</span>
+              <span class="px-3 py-1 bg-gray-100 rounded-full text-xs font-medium">Stripe</span>
+              <span class="px-3 py-1 bg-gray-100 rounded-full text-xs font-medium">Tailwind</span>
+              <span class="px-3 py-1 bg-gray-100 rounded-full text-xs font-medium">MongoDB</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 3 -->
+        <article class="project-card bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-xl stagger-item hoverable">
+          <div class="overflow-hidden aspect-[4/3]">
+            <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?w=800&h=600&fit=crop" alt="Design System" class="project-thumbnail w-full h-full object-cover">
+          </div>
+          <div class="p-8">
+            <h3 class="serif text-3xl font-semibold mb-3">Design System</h3>
+            <p class="text-gray-600 mb-6 leading-relaxed">Comprehensive component library and design tokens for enterprise product teams. Accessible, themeable, and developer-friendly.</p>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1 bg-gray-100 rounded-full text-xs font-medium">React</span>
+              <span class="px-3 py-1 bg-gray-100 rounded-full text-xs font-medium">Storybook</span>
+              <span class="px-3 py-1 bg-gray-100 rounded-full text-xs font-medium">TypeScript</span>
+              <span class="px-3 py-1 bg-gray-100 rounded-full text-xs font-medium">Figma</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 4 -->
+        <article class="project-card bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-xl stagger-item hoverable">
+          <div class="overflow-hidden aspect-[4/3]">
+            <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&h=600&fit=crop" alt="Mobile App" class="project-thumbnail w-full h-full object-cover">
+          </div>
+          <div class="p-8">
+            <h3 class="serif text-3xl font-semibold mb-3">Fitness Tracking App</h3>
+            <p class="text-gray-600 mb-6 leading-relaxed">Cross-platform mobile application for workout tracking, nutrition logging, and progress visualization with social features.</p>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1 bg-gray-100 rounded-full text-xs font-medium">React Native</span>
+              <span class="px-3 py-1 bg-gray-100 rounded-full text-xs font-medium">Firebase</span>
+              <span class="px-3 py-1 bg-gray-100 rounded-full text-xs font-medium">Redux</span>
+              <span class="px-3 py-1 bg-gray-100 rounded-full text-xs font-medium">Chart.js</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section class="py-24 px-6 lg:px-12">
+    <div class="max-w-7xl mx-auto">
+      <div class="mb-16">
+        <p class="text-sm font-medium tracking-widest uppercase mb-4 text-gray-500">Capabilities</p>
+        <h2 class="serif text-5xl md:text-6xl font-bold mb-6">Skills</h2>
+      </div>
+      
+      <div class="grid md:grid-cols-3 gap-12">
+        <div>
+          <h3 class="serif text-2xl font-semibold mb-6">Frontend</h3>
+          <ul class="space-y-3 text-gray-600">
+            <li class="flex items-center gap-3">
+              <span class="w-1 h-1 bg-gray-900 rounded-full"></span>
+              React / Next.js
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="w-1 h-1 bg-gray-900 rounded-full"></span>
+              TypeScript / JavaScript
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="w-1 h-1 bg-gray-900 rounded-full"></span>
+              Tailwind CSS / Styled Components
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="w-1 h-1 bg-gray-900 rounded-full"></span>
+              Three.js / WebGL
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="w-1 h-1 bg-gray-900 rounded-full"></span>
+              Framer Motion / GSAP
+            </li>
+          </ul>
+        </div>
+        
+        <div>
+          <h3 class="serif text-2xl font-semibold mb-6">Backend</h3>
+          <ul class="space-y-3 text-gray-600">
+            <li class="flex items-center gap-3">
+              <span class="w-1 h-1 bg-gray-900 rounded-full"></span>
+              Node.js / Express
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="w-1 h-1 bg-gray-900 rounded-full"></span>
+              PostgreSQL / MongoDB
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="w-1 h-1 bg-gray-900 rounded-full"></span>
+              GraphQL / REST APIs
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="w-1 h-1 bg-gray-900 rounded-full"></span>
+              Docker / Kubernetes
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="w-1 h-1 bg-gray-900 rounded-full"></span>
+              AWS / Vercel
+            </li>
+          </ul>
+        </div>
+        
+        <div>
+          <h3 class="serif text-2xl font-semibold mb-6">Design</h3>
+          <ul class="space-y-3 text-gray-600">
+            <li class="flex items-center gap-3">
+              <span class="w-1 h-1 bg-gray-900 rounded-full"></span>
+              Figma / Sketch
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="w-1 h-1 bg-gray-900 rounded-full"></span>
+              UI/UX Design
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="w-1 h-1 bg-gray-900 rounded-full"></span>
+              Design Systems
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="w-1 h-1 bg-gray-900 rounded-full"></span>
+              Prototyping
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="w-1 h-1 bg-gray-900 rounded-full"></span>
+              Motion Design
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience Timeline -->
+  <section id="experience" class="py-24 px-6 lg:px-12 bg-gray-50">
+    <div class="max-w-7xl mx-auto">
+      <div class="mb-16">
+        <p class="text-sm font-medium tracking-widest uppercase mb-4 text-gray-500">Career Path</p>
+        <h2 class="serif text-5xl md:text-6xl font-bold">Experience</h2>
+      </div>
+      
+      <div class="space-y-16">
+        <!-- Timeline Item 1 -->
+        <div class="relative pl-12 timeline-line">
+          <div class="absolute left-0 top-2 w-3 h-3 bg-gray-900 rounded-full"></div>
+          <div class="flex flex-col md:flex-row md:items-start md:justify-between mb-3">
+            <h3 class="serif text-3xl font-semibold">Senior Frontend Developer</h3>
+            <span class="text-sm font-medium text-gray-500 mt-2 md:mt-0">2022 — Present</span>
+          </div>
+          <p class="text-lg font-medium text-gray-700 mb-3">Design Systems Co.</p>
+          <p class="text-gray-600 leading-relaxed max-w-3xl">
+            Leading frontend architecture and design system development for enterprise SaaS platform. Mentoring junior developers and establishing best practices for component development and accessibility.
+          </p>
+        </div>
+
+        <!-- Timeline Item 2 -->
+        <div class="relative pl-12 timeline-line">
+          <div class="absolute left-0 top-2 w-3 h-3 bg-gray-900 rounded-full"></div>
+          <div class="flex flex-col md:flex-row md:items-start md:justify-between mb-3">
+            <h3 class="serif text-3xl font-semibold">Frontend Developer</h3>
+            <span class="text-sm font-medium text-gray-500 mt-2 md:mt-0">2020 — 2022</span>
+          </div>
+          <p class="text-lg font-medium text-gray-700 mb-3">Creative Agency Inc.</p>
+          <p class="text-gray-600 leading-relaxed max-w-3xl">
+            Built interactive web experiences for Fortune 500 clients. Specialized in React development, animation implementation, and performance optimization for high-traffic websites.
+          </p>
+        </div>
+
+        <!-- Timeline Item 3 -->
+        <div class="relative pl-12 timeline-line">
+          <div class="absolute left-0 top-2 w-3 h-3 bg-gray-900 rounded-full"></div>
+          <div class="flex flex-col md:flex-row md:items-start md:justify-between mb-3">
+            <h3 class="serif text-3xl font-semibold">Junior Developer</h3>
+            <span class="text-sm font-medium text-gray-500 mt-2 md:mt-0">2018 — 2020</span>
+          </div>
+          <p class="text-lg font-medium text-gray-700 mb-3">StartupLab</p>
+          <p class="text-gray-600 leading-relaxed max-w-3xl">
+            Contributed to multiple product launches and feature development. Gained expertise in modern JavaScript frameworks, responsive design, and agile development practices.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="py-32 px-6 lg:px-12">
+    <div class="max-w-7xl mx-auto">
+      <div class="max-w-3xl">
+        <p class="text-sm font-medium tracking-widest uppercase mb-6 text-gray-500">Get In Touch</p>
+        <h2 class="serif text-5xl md:text-7xl font-bold mb-8 leading-tight">
+          Let's build something exceptional together
+        </h2>
+        <p class="text-xl text-gray-600 mb-12 leading-relaxed">
+          Always interested in new opportunities, collaborations, and conversations about design and technology.
+        </p>
+        
+        <div class="bg-gray-50 rounded-lg p-8 md:p-12">
+          <div class="space-y-6">
+            <div>
+              <p class="text-sm font-medium text-gray-500 mb-2">Email</p>
+              <a href="mailto:alex@example.com" class="serif text-2xl md:text-3xl font-semibold hover:text-gray-600 transition-colors hoverable">alex@example.com</a>
+            </div>
+            <div>
+              <p class="text-sm font-medium text-gray-500 mb-2">Location</p>
+              <p class="serif text-2xl md:text-3xl font-semibold">San Francisco, CA</p>
+            </div>
+            <div class="pt-6 border-t border-gray-200">
+              <p class="text-sm font-medium text-gray-500 mb-4">Connect</p>
+              <div class="flex flex-wrap gap-6">
+                <a href="https://github.com" target="_blank" class="social-link text-base font-medium pb-1 hoverable">GitHub</a>
+                <a href="https://twitter.com" target="_blank" class="social-link text-base font-medium pb-1 hoverable">Twitter</a>
+                <a href="https://linkedin.com" target="_blank" class="social-link text-base font-medium pb-1 hoverable">LinkedIn</a>
+                <a href="https://dribbble.com" target="_blank" class="social-link text-base font-medium pb-1 hoverable">Dribbble</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-12 px-6 lg:px-12 border-t border-gray-100">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+      <p class="text-sm text-gray-500">© 2024 Alex Morgan. All rights reserved.</p>
+      <p class="text-sm text-gray-500">Designed & developed with care</p>
+    </div>
+  </footer>
+
+  <script>
+    // Custom Cursor
+    const cursor = document.getElementById('custom-cursor');
+    const follower = document.getElementById('cursor-follower');
+    let mouseX = 0;
+    let mouseY = 0;
+    let followerX = 0;
+    let followerY = 0;
+
+    document.addEventListener('mousemove', (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+      cursor.style.left = mouseX + 'px';
+      cursor.style.top = mouseY + 'px';
+    });
+
+    function animateFollower() {
+      const distX = mouseX - followerX;
+      const distY = mouseY - followerY;
+      
+      followerX += distX * 0.1;
+      followerY += distY * 0.1;
+      
+      follower.style.left = followerX + 'px';
+      follower.style.top = followerY + 'px';
+      
+      requestAnimationFrame(animateFollower);
+    }
+    animateFollower();
+
+    // Hover effects
+    const hoverables = document.querySelectorAll('.hoverable');
+    hoverables.forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        document.body.classList.add('hovering');
+      });
+      el.addEventListener('mouseleave', () => {
+        document.body.classList.remove('hovering');
+      });
+    });
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
